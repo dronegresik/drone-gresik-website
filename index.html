@@ -1,1 +1,502 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drone Gresik - Jasa sewa drone dan pilot untuk dokumentasi udara, event, desa, properti dan berbagai kegiatan.">
+<title>Drone Gresik | Melihat Lebih Luas dan Indah dari Udara</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;line-height:1.65}
+a{text-decoration:none}
+header{background:#111;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;color:#ff7900;letter-spacing:1px}
+nav{display:flex;gap:20px}
+nav a{color:white;font-size:14px}
+nav a:hover{color:#ff7900}
+.hero{padding:100px 7%;text-align:center;background:linear-gradient(120deg,#111,#303030)}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.15;margin:0}
+.orange{color:#ff7900}
+.hero p{color:#ddd;font-size:18px;max-width:650px;margin:22px auto}
+.btn{display:inline-block;background:#ff7900;color:#111;border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;font-size:15px}
+.btn:hover{background:#ff9a38}
+.btn-dark{background:#444;color:white}
+section{padding:65px 7%}
+h2{text-align:center;font-size:30px;margin:0 0 28px}
+.intro{max-width:760px;margin:auto;text-align:center;color:#ccc}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#1d1d1d;border:1px solid #383838;border-radius:12px;padding:23px}
+.card h3{color:#ff7900;margin:0 0 8px;font-size:21px}
+.price{font-size:29px;font-weight:bold;margin:10px 0 17px}
+.card p{color:#ddd;margin:9px 0;font-size:14px}
+.note{color:#aaa;font-size:13px;text-align:center;margin-top:20px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:30px}
+.service{background:#1d1d1d;padding:20px;border-radius:9px;border-left:3px solid #ff7900}
+.service h3{margin:0 0 8px;color:#ff7900}
+.service p{margin:0;color:#ccc;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+.item{background:#1e1e1e;border-radius:10px;overflow:hidden;border:1px solid #333}
+.item img,.item video{width:100%;height:220px;object-fit:cover;display:block;background:#000}
+.item-info{padding:13px}
+.item-info strong{color:#fff}
+.item-info p{color:#bbb;font-size:13px;margin:5px 0}
+.contact{background:#202020;text-align:center}
+.contact p{color:#ddd}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{text-align:center;color:#999;border-top:1px solid #333;padding:25px;font-size:13px}
+.admin-area{background:#171717}
+.admin-box{max-width:680px;margin:25px auto;background:#222;padding:22px;border-radius:12px;border:1px solid #444}
+.admin-box h3{color:#ff7900}
+input,textarea,select{display:block;width:100%;padding:12px;margin:7px 0 16px;background:#111;color:white;border:1px solid #555;border-radius:6px;font:inherit}
+label{font-size:14px;color:#ddd}
+.admin-item{padding:14px;background:#292929;border:1px solid #444;border-radius:8px;margin:12px 0}
+.admin-item button{margin:5px 5px 0 0}
+.small{font-size:12px;color:#aaa}
+.hidden{display:none!important}
+.status{font-size:13px;color:#ffb36d;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:650px){
+ header{padding:13px 5%;display:block}
+ nav{margin-top:12px;gap:15px;flex-wrap:wrap}
+ nav a{font-size:13px}
+ .hero{padding:75px 5%}
+ section{padding:48px 5%}
+ .admin-box{padding:16px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">DRONE GRESIK</div>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#paket">Harga</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Melihat Lebih Luas<br><span class="orange">dan Indah dari Udara</span></h1>
+  <p>Jasa sewa drone dan pilot untuk dokumentasi foto dan video udara berbagai kegiatan.</p>
+  <a class="btn" href="https://wa.me/628816384565?text=Halo%20Drone%20Gresik,%20saya%20ingin%20bertanya%20tentang%20paket%20jasa%20drone." target="_blank">Konsultasi dan Pemesanan</a>
+</div>
+
+<section id="tentang">
+  <h2>Tentang <span class="orange">Drone Gresik</span></h2>
+  <p class="intro">
+    Drone Gresik menyediakan jasa dokumentasi udara menggunakan drone
+    profesional beserta pilot. Kami membantu mengabadikan berbagai momen,
+    kegiatan, dan lokasi dari sudut pandang yang lebih luas dan menarik.
+  </p>
+</section>
+
+<section id="layanan">
+  <h2>Layanan <span class="orange">Kami</span></h2>
+  <div class="services">
+    <div class="service"><h3>Event dan Hajatan</h3><p>Dokumentasi pernikahan, kelulusan, dan berbagai acara.</p></div>
+    <div class="service"><h3>Karnaval</h3><p>Dokumentasi karnaval, drumband, pentas seni, dan kegiatan masyarakat.</p></div>
+    <div class="service"><h3>Profil Desa</h3><p>Video udara desa, fasilitas umum, sekolah, dan pondok pesantren.</p></div>
+    <div class="service"><h3>Properti dan Tanah</h3><p>Dokumentasi perumahan, kavling, bangunan, dan lahan.</p></div>
+    <div class="service"><h3>Promosi Usaha</h3><p>Visual udara untuk usaha, wisata, UMKM, dan perusahaan.</p></div>
+    <div class="service"><h3>Kegiatan Umum</h3><p>Olahraga, kegiatan sosial, keagamaan, dan dokumentasi lainnya.</p></div>
+  </div>
+</section>
+
+<section id="paket">
+  <h2>Pilihan <span class="orange">Paket Harga</span></h2>
+  <div class="cards">
+
+    <div class="card">
+      <h3>Paket Hemat</h3>
+      <div class="price">Rp350.000</div>
+      <p>• Menggunakan 1 drone DJI Neo 2</p>
+      <p>• Pemakaian baterai 4 buah</p>
+      <p>• Durasi 2 jam di lokasi</p>
+      <p>• Estimasi 40 footage video dan 20 foto drone</p>
+      <p>• Mendapatkan 1 video cinematic</p>
+      <a class="btn" href="https://wa.me/628816384565?text=Saya%20tertarik%20Paket%20Hemat%20Drone%20Gresik" target="_blank">Pilih Paket</a>
+    </div>
+
+    <div class="card">
+      <h3>Paket Standart</h3>
+      <div class="price">Rp500.000</div>
+      <p>• Menggunakan 2 drone DJI Neo 2 + DJI Lito X1</p>
+      <p>• Pemakaian baterai unlimited</p>
+      <p>• Durasi 3 jam di lokasi</p>
+      <p>• Estimasi 50 footage video dan 25 foto</p>
+      <p>• Mendapatkan 1 video narasi AI atau 1 video cinematic</p>
+      <a class="btn" href="https://wa.me/628816384565?text=Saya%20tertarik%20Paket%20Standart%20Drone%20Gresik" target="_blank">Pilih Paket</a>
+    </div>
+
+    <div class="card">
+      <h3>Paket Premium</h3>
+      <div class="price">Rp1.000.000</div>
+      <p>• Menggunakan 2 drone DJI Neo 2 + DJI Lito X1</p>
+      <p>• Pemakaian baterai unlimited</p>
+      <p>• Durasi 8 jam di lokasi</p>
+      <p>• Estimasi 100 footage video dan 50 foto drone</p>
+      <p>• Mendapatkan 1 video narasi AI + 1 video cinematic</p>
+      <a class="btn" href="https://wa.me/628816384565?text=Saya%20tertarik%20Paket%20Premium%20Drone%20Gresik" target="_blank">Pilih Paket</a>
+    </div>
+
+    <div class="card">
+      <h3>Paket Tambahan</h3>
+      <div class="price">+Rp200.000</div>
+      <p>• Tambahan dokumentasi menggunakan DJI Osmo Pocket 3</p>
+      <p>• Pengambilan gambar dari darat</p>
+      <p>• Dapat ditambahkan pada paket pilihan Anda</p>
+      <a class="btn" href="https://wa.me/628816384565?text=Saya%20ingin%20menambahkan%20DJI%20Osmo%20Pocket%203" target="_blank">Tambah Paket</a>
+    </div>
+
+  </div>
+  <p class="note">Jumlah footage merupakan estimasi. Konfirmasi jadwal, lokasi, dan kebutuhan dokumentasi melalui WhatsApp.</p>
+</section>
+
+<section id="galeri">
+  <h2>Galeri <span class="orange">Portofolio</span></h2>
+  <p class="intro">Hasil dokumentasi foto dan video dari berbagai kegiatan Drone Gresik.</p>
+  <div class="gallery" id="gallery">
+    <p class="note">Galeri sedang dimuat...</p>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <h2>Hubungi <span class="orange">Drone Gresik</span></h2>
+  <p>Untuk informasi paket, jadwal, dan pemesanan jasa dokumentasi udara.</p>
+  <p><strong>WhatsApp: 08816384565</strong></p>
+  <p>TikTok: @drone.gresik</p>
+  <p>Instagram: @dronegresik88</p>
+  <p>Facebook: Erwin Maryudi</p>
+  <div class="contact-links">
+    <a class="btn" href="https://wa.me/628816384565" target="_blank">WhatsApp</a>
+    <a class="btn" href="https://www.tiktok.com/@drone.gresik" target="_blank">TikTok</a>
+    <a class="btn" href="https://www.instagram.com/dronegresik88" target="_blank">Instagram</a>
+  </div>
+</section>
+
+<section class="admin-area" id="admin">
+  <h2>Area <span class="orange">Admin</span></h2>
+  <div class="admin-box">
+    <div id="loginBox">
+      <h3>Login Administrator</h3>
+      <label>Email</label>
+      <input id="email" type="email" placeholder="Email admin">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Password admin">
+      <button class="btn" id="loginBtn">Masuk</button>
+      <p class="status" id="loginStatus">Khusus administrator Drone Gresik.</p>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <h3>Kelola Portofolio</h3>
+      <p class="small">Anda masuk sebagai administrator.</p>
+
+      <label>Judul portofolio</label>
+      <input id="title" placeholder="Contoh: Karnaval Desa Dalegan">
+
+      <label>Keterangan</label>
+      <textarea id="description" rows="3" placeholder="Tuliskan keterangan foto atau video"></textarea>
+
+      <label>Kategori</label>
+      <select id="category">
+        <option>Umum</option>
+        <option>Desa</option>
+        <option>Wedding</option>
+        <option>Karnaval</option>
+        <option>Properti</option>
+        <option>Event</option>
+        <option>Wisata</option>
+        <option>Keagamaan</option>
+      </select>
+
+      <label>Jenis media</label>
+      <select id="mediaType">
+        <option value="foto">Foto</option>
+        <option value="video">Video</option>
+      </select>
+
+      <label>Pilih foto atau video</label>
+      <input id="mediaFile" type="file" accept="image/*,video/*">
+
+      <button class="btn" id="uploadBtn">Unggah Portofolio</button>
+      <p class="status" id="uploadStatus"></p>
+
+      <hr style="border-color:#444;margin:25px 0">
+      <h3>Daftar Portofolio</h3>
+      <div id="adminGallery">Memuat data...</div>
+      <button class="btn btn-dark" id="logoutBtn">Keluar dari Admin</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Drone Gresik. Melihat Lebih Luas dan Indah dari Udara.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://bmxbsdhmlubdnsjhpncc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_NF4b51vEm2z4ap68_MbdeA_rNlGuqg4";
+const ADMIN_UID = "51fdc5bb-df13-490e-9c0d-ef8beab5abf2";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const gallery = document.getElementById("gallery");
+const loginBox = document.getElementById("loginBox");
+const adminPanel = document.getElementById("adminPanel");
+
+function safe(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function publicFile(path) {
+  return db.storage.from("portofolio").getPublicUrl(path).data.publicUrl;
+}
+
+async function loadGallery() {
+  const {data,error} = await db.from("portfolio")
+    .select("*")
+    .eq("is_published",true)
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    gallery.innerHTML = "<p class='note'>Galeri belum dapat dimuat. Periksa pengaturan Supabase.</p>";
+    return;
+  }
+
+  if(!data.length) {
+    gallery.innerHTML = "<p class='note'>Portofolio Drone Gresik akan ditampilkan di sini.</p>";
+    return;
+  }
+
+  gallery.innerHTML = data.map(x => {
+    const url = safe(publicFile(x.storage_path));
+    const media = x.media_type === "video"
+      ? `<video src="${url}" controls preload="metadata"></video>`
+      : `<img src="${url}" alt="${safe(x.title)}" loading="lazy">`;
+
+    return `<article class="item">${media}
+      <div class="item-info">
+        <strong>${safe(x.title)}</strong>
+        <p>${safe(x.category)}</p>
+        <p>${safe(x.description)}</p>
+      </div></article>`;
+  }).join("");
+}
+
+async function currentAdmin() {
+  const {data} = await db.auth.getSession();
+  const user = data.session?.user;
+  return user && user.id === ADMIN_UID;
+}
+
+async function updateLoginView() {
+  const {data} = await db.auth.getSession();
+  const user = data.session?.user;
+
+  if(user && user.id === ADMIN_UID) {
+    loginBox.classList.add("hidden");
+    adminPanel.classList.remove("hidden");
+    loadAdminGallery();
+  } else {
+    adminPanel.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+  }
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const status = document.getElementById("loginStatus");
+
+  status.textContent = "Memeriksa akun...";
+  const {error} = await db.auth.signInWithPassword({email,password});
+
+  if(error) {
+    status.textContent = "Login gagal: " + error.message;
+    return;
+  }
+
+  if(!(await currentAdmin())) {
+    await db.auth.signOut();
+    status.textContent = "Akun ini tidak memiliki izin administrator.";
+    return;
+  }
+
+  status.textContent = "Login berhasil.";
+  updateLoginView();
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  updateLoginView();
+};
+
+document.getElementById("uploadBtn").onclick = async () => {
+  const status = document.getElementById("uploadStatus");
+  const file = document.getElementById("mediaFile").files[0];
+  const title = document.getElementById("title").value.trim();
+  const type = document.getElementById("mediaType").value;
+
+  if(!(await currentAdmin())) {
+    status.textContent = "Silakan login sebagai admin.";
+    return;
+  }
+  if(!title || !file) {
+    status.textContent = "Judul dan file wajib diisi.";
+    return;
+  }
+  if(type === "foto" && !file.type.startsWith("image/")) {
+    status.textContent = "Jenis file harus berupa foto.";
+    return;
+  }
+  if(type === "video" && !file.type.startsWith("video/")) {
+    status.textContent = "Jenis file harus berupa video.";
+    return;
+  }
+
+  status.textContent = "Sedang mengunggah file...";
+  const filename = file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+  const path = Date.now() + "-" + filename;
+
+  const {error:uploadError} = await db.storage
+    .from("portofolio").upload(path,file);
+
+  if(uploadError) {
+    status.textContent = "Gagal upload: " + uploadError.message;
+    return;
+  }
+
+  const {error:insertError} = await db.from("portfolio").insert({
+    title,
+    description:document.getElementById("description").value,
+    category:document.getElementById("category").value,
+    media_type:type,
+    storage_path:path,
+    is_published:true
+  });
+
+  if(insertError) {
+    await db.storage.from("portofolio").remove([path]);
+    status.textContent = "Gagal menyimpan data: " + insertError.message;
+    return;
+  }
+
+  status.textContent = "Portofolio berhasil ditambahkan.";
+  document.getElementById("title").value = "";
+  document.getElementById("description").value = "";
+  document.getElementById("mediaFile").value = "";
+  loadGallery();
+  loadAdminGallery();
+};
+
+async function loadAdminGallery() {
+  const box = document.getElementById("adminGallery");
+  const {data,error} = await db.from("portfolio")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error) {
+    box.textContent = "Gagal mengambil data: " + error.message;
+    return;
+  }
+  if(!data.length) {
+    box.innerHTML = "<p class='small'>Belum ada portofolio.</p>";
+    return;
+  }
+
+  box.innerHTML = data.map(x => `
+    <div class="admin-item">
+      <strong>${safe(x.title)}</strong>
+      <p class="small">${safe(x.category)} · ${safe(x.media_type)}</p>
+      <button class="btn" onclick="editItem(${Number(x.id)})">Edit keterangan</button>
+      <button class="btn btn-dark" onclick="deleteItem(${Number(x.id)})">Hapus</button>
+    </div>
+  `).join("");
+}
+
+window.editItem = async (id) => {
+  if(!(await currentAdmin())) return;
+
+  const {data,error} = await db.from("portfolio")
+    .select("*").eq("id",id).single();
+
+  if(error || !data) {
+    alert("Data tidak ditemukan.");
+    return;
+  }
+
+  const title = prompt("Ubah judul:",data.title);
+  if(title === null) return;
+  if(!title.trim()) {
+    alert("Judul tidak boleh kosong.");
+    return;
+  }
+
+  const description = prompt("Ubah keterangan:",data.description || "");
+  if(description === null) return;
+
+  const {error:updateError} = await db.from("portfolio")
+    .update({title:title.trim(),description})
+    .eq("id",id);
+
+  if(updateError) {
+    alert("Gagal mengubah: " + updateError.message);
+    return;
+  }
+
+  alert("Keterangan berhasil diperbarui.");
+  loadAdminGallery();
+  loadGallery();
+};
+
+window.deleteItem = async (id) => {
+  if(!(await currentAdmin())) return;
+  if(!confirm("Yakin ingin menghapus portofolio ini?")) return;
+
+  const {data,error} = await db.from("portfolio")
+    .select("storage_path").eq("id",id).single();
+
+  if(error || !data) {
+    alert("Data tidak ditemukan.");
+    return;
+  }
+
+  const {error:fileError} = await db.storage.from("portofolio")
+    .remove([data.storage_path]);
+
+  if(fileError) {
+    alert("Gagal menghapus file: " + fileError.message);
+    return;
+  }
+
+  const {error:rowError} = await db.from("portfolio")
+    .delete().eq("id",id);
+
+  if(rowError) {
+    alert("File terhapus, tetapi data belum terhapus: " + rowError.message);
+    return;
+  }
+
+  alert("Portofolio berhasil dihapus.");
+  loadAdminGallery();
+  loadGallery();
+};
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(updateLoginView,0);
+});
+
+loadGallery();
+updateLoginView();
+</script>
+</body>
+</html>
