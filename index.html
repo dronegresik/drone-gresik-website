@@ -424,3 +424,84 @@ async function loadAdminGallery() {
       <p class="small">${safe(x.category)} · ${safe(x.media_type)}</p>
       <button class="btn" onclick="editItem(${Number(x.id)})">Edit keterangan</button>
       <button class="btn btn-dark" onclick="deleteItem(${Number(x.id)})">Hapus</button>
+    </div>
+  `).join("");
+}
+
+window.editItem = async (id) => {
+  if(!(await currentAdmin())) return;
+
+  const {data,error} = await db.from("portfolio")
+    .select("*").eq("id",id).single();
+
+  if(error || !data) {
+    alert("Data tidak ditemukan.");
+    return;
+  }
+
+  const title = prompt("Ubah judul:",data.title);
+  if(title === null) return;
+  if(!title.trim()) {
+    alert("Judul tidak boleh kosong.");
+    return;
+  }
+
+  const description = prompt("Ubah keterangan:",data.description || "");
+  if(description === null) return;
+
+  const {error:updateError} = await db.from("portfolio")
+    .update({title:title.trim(),description})
+    .eq("id",id);
+
+  if(updateError) {
+    alert("Gagal mengubah: " + updateError.message);
+    return;
+  }
+
+  alert("Keterangan berhasil diperbarui.");
+  loadAdminGallery();
+  loadGallery();
+};
+
+window.deleteItem = async (id) => {
+  if(!(await currentAdmin())) return;
+  if(!confirm("Yakin ingin menghapus portofolio ini?")) return;
+
+  const {data,error} = await db.from("portfolio")
+    .select("storage_path").eq("id",id).single();
+
+  if(error || !data) {
+    alert("Data tidak ditemukan.");
+    return;
+  }
+
+  const {error:fileError} = await db.storage.from("portofolio")
+    .remove([data.storage_path]);
+
+  if(fileError) {
+    alert("Gagal menghapus file: " + fileError.message);
+    return;
+  }
+
+  const {error:rowError} = await db.from("portfolio")
+    .delete().eq("id",id);
+
+  if(rowError) {
+    alert("File terhapus, tetapi data belum terhapus: " + rowError.message);
+    return;
+  }
+
+  alert("Portofolio berhasil dihapus.");
+  loadAdminGallery();
+  loadGallery();
+};
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(updateLoginView,0);
+});
+
+loadGallery();
+updateLoginView();
+</script>
+</body>
+</html>
